@@ -58,3 +58,9 @@ The following fields are available to the `data_vv` and `data_uv` classes:
 | data_vv.ur_lr | Long-range Potential Energy in Real Space |
 | data_vv.uk_lr | Long-range Potential Energy in Fourier Space |
 | data_vv.B | Thermodynamic Beta |
+| data_vv.grid.npts | Number of Point on Grid |
+| data_vv.grid.radius | Radius over which RISM problem is solved (in Angstroms) |
+| data_vv.grid.ri | Real Space Grid (npts in size) |
+| data_vv.grid.ki | Fourier Space Grid (npts in size) |
+| data_vv.grid.d_r | Real Space Grid Spacing |
+| data_vv.grid.d_k | Fourier Space Grid Spacing |
