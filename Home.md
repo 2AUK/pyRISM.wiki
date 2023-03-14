@@ -4,6 +4,8 @@ The wiki will show you how to install, use and set up a minimal workflow for RIS
 
 # Installing pyRISM
 
+pyRISM can be installed locally using pip, Python's default package installer.
+
 Clone the repository:
 `git clone https://github.com/2AUK/pyRISM.git`
 
@@ -13,9 +15,11 @@ Then `cd` into the cloned directory and build the code:
 Or if you want to install it in development mode:
 `pip install -r requirements.txt -e .`
 
+The `-e` flag means that it will be installed as an editable install---you won't need to reinstall pyRISM if you make any changes to the code.
+
 # Using pyRISM
 
-## On the Command Line
+## As a Command Line Interface (CLI)
 
 pyRISM can be used as a CLI tool with the command `pyrism`:
 `pyRISM [INPUT.toml] -w [all|duv]`
@@ -25,6 +29,22 @@ pyRISM will silently run a calculation. Passing `all` to the `-w` flag will outp
 
 If you want pyRISM to output some system and iteration information, the verbosity flag can be be passed as such:
 `pyRISM [INPUT.toml] -v -w [all|duv]`
+
+The outputs of pyRISM are given in the table:
+
+| File Extension | Meaning |
+| --- | --- |
+| `.cvv` | Solvent-Solvent Direct Correlation Function |
+| `.tvv` | Solvent-Solvent Indirect Correlation Function |
+| `.hvv` | Solvent-Solvent Total Correlation Function |
+| `.gvv` | Solvent-Solvent Radial Distribution Function |
+| `.cuv` | Solute-Solvent Direct Correlation Function |
+| `.tuv` | Solute-Solvent Indirect Correlation Function |
+| `.huv` | Solute-Solvent Total Correlation Function |
+| `.guv` | Solute-Solvent Radial Distribution Function |
+| `.duv` | Solvation Free Energy Density |
+
+Fundamentally, these files are all `.csv` files, with different extensions to indicate what data they represent.
 
 ## As a Library
 
