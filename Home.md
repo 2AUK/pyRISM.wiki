@@ -28,13 +28,98 @@ The TOML file has 4 sections:
 
 `[solute]` is an optional section and if given, then the specified solute molecule is inserted into the problem with the assumption of infinite dilution.
 
-The `[system]` section describes the thermodynamic state of the problem, the units, and the sampling grid. 
+The `[system]` section describes the thermodynamic state of the problem, the units, and the sampling grid. The fields are as follows:
+| Field | Meaning |
+| --- | --- |
+| temp | System Temperature |
+| kT | Boltzmann Constant for defining input units |
+| kU | Boltzmann Constant for defining output (Solvation Free Energy) units |
+| charge_coeff | Constant to scale Coulomb interaction |
+| npts | Number of Grid Points |
+| Radius | Radius over which calculation is done |
+| lam | Number of Cycles for Charging |
 
 The `[params]` section controls the choice of potential, integral equation and closure and solver along with the parameters that tune the selected solver.
 
+| Field | Meaning |
+| --- | --- |
+| potential | Potential Function: 'LJ', 'HS' |
+| closure | Closures: 'HNC', 'KH', 'PY', 'PSE-1', 'PSE-2', 'PSE-3' |
+| IE | Integral Equations: 'XRISM', 'DRISM' |
+| solver | Solver: 'Picard', 'Ng', 'MDIIS' |
+| depth | MDIIS Depth (if selected) |
+| picard_damping | Mixing/damping parameter for Picard steps |
+| mdiis_damping | Mixing/damping parameter for MDIIS steps (if selected) |
+| itermax | Maximum Number of Iterations |
+| tol | Tolerance Criterion for Convergence |
+
 The `[solvent]` and `[solute]` sections specify the coordinates and force-field parameters of the solvent and solute species.
 
+
+| Field | Meaning |
+| --- | --- |
+| potential | Potential Function: 'LJ', 'HS' |
+| closure | Closures: 'HNC', 'KH', 'PY', 'PSE-1', 'PSE-2', 'PSE-3' |
+| IE | Integral Equations: 'XRISM', 'DRISM' |
+| solver | Solver: 'Picard', 'Ng', 'MDIIS' |
+| depth | MDIIS Depth (if selected) |
+| picard_damping | Mixing/damping parameter for Picard steps |
+| mdiis_damping | Mixing/damping parameter for MDIIS steps (if selected) |
+| itermax | Maximum Number of Iterations |
+| tol | Tolerance Criterion for Convergence |
+
 Take, for example, the input file for an argon dimer as a solute in a solution of liquid argon.
+
+```toml
+[system]
+temp = 200
+kT = 1.0
+kU = 0.00198720414667
+charge_coeff = 167101.0
+npts = 512
+radius = 10.24
+lam = 1
+
+[params]
+potential = "LJ"
+closure = "HNC"
+IE = "XRISM"
+solver = "MDIIS"
+depth = 5
+picard_damping = 0.001
+itermax = 10000
+tol = 1E-12
+
+[solvent]
+nsv = 1
+nspv = 1
+
+[solvent.argon]
+dens = 0.02
+ns = 1
+"Ar" = [
+    [115.8875283, 3.4, 0.0],
+    [0.00000000e+00, 0.00000000e+00, 0.00000000e+00]
+]
+
+
+[solute]
+nsu = 2
+nspu = 1
+
+[solute.diargon]
+dens = 0.0
+ns = 2
+"Ar1" = [
+      [115.8875283, 3.4, 0.0],
+      [0.0, 0.0, 0.0]
+]
+
+"Ar2" = [
+      [115.8875283, 3.4, 0.0],
+      [2.0, 0.0, 0.0]
+]
+```
 
 # Using pyRISM
 
