@@ -58,17 +58,53 @@ The `[solvent]` and `[solute]` sections specify the coordinates and force-field 
 
 | Field | Meaning |
 | --- | --- |
-| potential | Potential Function: 'LJ', 'HS' |
-| closure | Closures: 'HNC', 'KH', 'PY', 'PSE-1', 'PSE-2', 'PSE-3' |
-| IE | Integral Equations: 'XRISM', 'DRISM' |
-| solver | Solver: 'Picard', 'Ng', 'MDIIS' |
-| depth | MDIIS Depth (if selected) |
-| picard_damping | Mixing/damping parameter for Picard steps |
-| mdiis_damping | Mixing/damping parameter for MDIIS steps (if selected) |
-| itermax | Maximum Number of Iterations |
-| tol | Tolerance Criterion for Convergence |
+| nsv/nsu | Total Number of Solvent/Solute Sites across all species (respectively) |
+| nspv/nspu | Number of Solvent/Solute Species |
+| ns | Number of Sites for a Species |
+| dens | Number Density in 1/A^3 for a Species |
 
-Take, for example, the input file for an argon dimer as a solute in a solution of liquid argon.
+Each species is defined as a subsection in the `[solvent]`/`[solute]`, for example, water with 0.1M NaCl:
+
+```toml
+[solvent]
+nsv = 5
+nspv = 3
+[solvent.water]
+dens = 3.3272748E-02
+ns = 3
+"O" = [
+    [78.15, 3.1658, -0.8476], 
+    [0.0, 0.0, 0.0]
+]
+
+"H1" = [
+    [7.815, 1.1658, 0.4238],
+    [1.0, 0.0, 0.0]
+] 
+
+"H2" = [
+    [7.815, 1.1658, 0.4238],
+    [-3.33314000e-01, 9.42816000e-01, 0.00000000e+00]
+]
+
+[solvent.na]
+dens = 0.06022E-3
+ns = 1
+"Na" = [
+    [50.322, 2.584, 1.0],
+    [0.0, 0.0, 0.0]
+]
+
+[solvent.cl]
+dens = 0.06022E-3
+ns = 1
+"Cl" = [
+    [50.322, 4.401, -1.0],
+    [0.0, 0.0, 0.0]
+]
+```
+
+A full example of a `toml` is given below for an argon dimer in a solution of argon liquid.
 
 ```toml
 [system]
@@ -107,7 +143,7 @@ ns = 1
 nsu = 2
 nspu = 1
 
-[solute.diargon]
+[solute.argon_dimer]
 dens = 0.0
 ns = 2
 "Ar1" = [
@@ -120,6 +156,7 @@ ns = 2
       [2.0, 0.0, 0.0]
 ]
 ```
+More examples can be seen [here.](https://github.com/2AUK/pyRISM/tree/master/pyrism/data)
 
 # Using pyRISM
 
