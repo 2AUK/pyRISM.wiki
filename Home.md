@@ -17,6 +17,25 @@ Or if you want to install it in development mode:
 
 The `-e` flag means that it will be installed as an editable install---you won't need to reinstall pyRISM if you make any changes to the code.
 
+# Structure of an Input File
+
+pyRISM uses the TOML file format to describe inputs for a given RISM problem.
+The TOML file has 4 sections:
+- `[system]`
+- `[params]`
+- `[solvent]`
+- `[solute]`
+
+`[solute]` is an optional section and if given, then the specified solute molecule is inserted into the problem with the assumption of infinite dilution.
+
+The `[system]` section describes the thermodynamic state of the problem, the units, and the sampling grid. 
+
+The `[params]` section controls the choice of potential, integral equation and closure and solver along with the parameters that tune the selected solver.
+
+The `[solvent]` and `[solute]` sections specify the coordinates and force-field parameters of the solvent and solute species.
+
+Take, for example, the input file for an argon dimer as a solute in a solution of liquid argon.
+
 # Using pyRISM
 
 ## As a Command Line Interface (CLI)
