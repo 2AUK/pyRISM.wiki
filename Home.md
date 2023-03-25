@@ -225,3 +225,11 @@ The following fields are available to the `vv` and `uv` classes, where the size 
 | vv.grid.ki | Fourier Space Grid (npts) |
 | vv.grid.d_r | Real Space Grid Spacing (scalar) |
 | vv.grid.d_k | Fourier Space Grid Spacing (scalar) |
+
+Similarly, the Solvation Free Energies (SFEs) and Solvation Free Energy Densities (SFEDs) are stored in dicts:
+```python
+mol.SFE['KH'] # SFE for Kovalenko-Hirata
+mol.SFED['GF'] # SFED for Gaussian-Fluctuations
+```
+
+The currently available keys for the dicts are `'KH', 'HNC', 'GF'`.
