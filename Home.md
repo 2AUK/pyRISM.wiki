@@ -201,27 +201,27 @@ mol.write_output() # or mol.write_output(duv_only=True) if you only want to outp
 
 Once the RISM problem as been solved, the converged solutions can be accessed with the `data_vv` and `data_uv` (if a solute-solvent problem was defined) fields:
 ```python
-mol.data_vv.c # the direct correlation function for the solvent-solvent problem
-mol.data_uv.t # the indirect correlation function for the solute-solvent problem (if available)
+mol.vv.c # the direct correlation function for the solvent-solvent problem
+mol.uv.t # the indirect correlation function for the solute-solvent problem (if available)
 ```
-The following fields are available to the `data_vv` and `data_uv` classes, where the size for each array is given in terms of (npts, ns1, ns2) - the number of points, the first number of sites and the second number of sites. ns1 corresponds to the number of solvent sites for `data_vv` and to the number of solute sites for `data_uv`. ns2 corresponds to the number of solvent sites in both cases.
+The following fields are available to the `vv` and `uv` classes, where the size for each array is given in terms of (npts, ns1, ns2) - the number of points, the first number of sites and the second number of sites. ns1 corresponds to the number of solvent sites for `vv` and to the number of solute sites for `uv`. ns2 corresponds to the number of solvent sites in both cases.
 
 | Field | Meaning |
 | --- | --- |
-| data_vv.c | Direct Correlation Function (npts, ns1, ns2) |
-| data_vv.t | Indirect Correlation Function (npts, ns1, ns2) |
-| data_vv.h | Total Correlation Function (npts, ns1, ns2) |
-| data_vv.g | Radial Distribution Function (npts, ns1, ns2) |
-| data_vv.w | Intramolecular Correlation Function (npts, ns1, ns2) |
-| data_vv.p | Densities Matrix (not available for `data_uv` due to infinite dilution approximation) (ns1, ns2) |
-| data_vv.u | Total Potential Energy (npts, ns1, ns2) |
-| data_vv.u_sr | Short-range Potential Energy (npts, ns1, ns2) |
-| data_vv.ur_lr | Long-range Potential Energy in Real Space (npts, ns1, ns2) |
-| data_vv.uk_lr | Long-range Potential Energy in Fourier Space (npts, ns1, ns2) |
-| data_vv.B | Thermodynamic Beta (scalar) |
-| data_vv.grid.npts | Number of Point on Grid (scalar) |
-| data_vv.grid.radius | Radius over which RISM problem is solved (in Angstroms) (scalar) |
-| data_vv.grid.ri | Real Space Grid (npts) |
-| data_vv.grid.ki | Fourier Space Grid (npts) |
-| data_vv.grid.d_r | Real Space Grid Spacing (scalar) |
-| data_vv.grid.d_k | Fourier Space Grid Spacing (scalar) |
+| vv.c | Direct Correlation Function (npts, ns1, ns2) |
+| vv.t | Indirect Correlation Function (npts, ns1, ns2) |
+| vv.h | Total Correlation Function (npts, ns1, ns2) |
+| vv.g | Radial Distribution Function (npts, ns1, ns2) |
+| vv.w | Intramolecular Correlation Function (npts, ns1, ns2) |
+| vv.p | Densities Matrix (not available for `data_uv` due to infinite dilution approximation) (ns1, ns2) |
+| vv.u | Total Potential Energy (npts, ns1, ns2) |
+| vv.u_sr | Short-range Potential Energy (npts, ns1, ns2) |
+| vv.ur_lr | Long-range Potential Energy in Real Space (npts, ns1, ns2) |
+| vv.uk_lr | Long-range Potential Energy in Fourier Space (npts, ns1, ns2) |
+| vv.B | Thermodynamic Beta (scalar) |
+| vv.grid.npts | Number of Point on Grid (scalar) |
+| vv.grid.radius | Radius over which RISM problem is solved (in Angstroms) (scalar) |
+| vv.grid.ri | Real Space Grid (npts) |
+| vv.grid.ki | Fourier Space Grid (npts) |
+| vv.grid.d_r | Real Space Grid Spacing (scalar) |
+| vv.grid.d_k | Fourier Space Grid Spacing (scalar) |
