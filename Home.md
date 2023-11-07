@@ -153,6 +153,8 @@ ns = 2
 ```
 More examples can be seen [here](https://github.com/2AUK/pyRISM/tree/master/pyrism/data) and [here](https://github.com/2AUK/pyRISM/tree/master/examples/misc_inputs).
 
+A full guide for parameterizing an input yourself using AmberTools can be found [here](https://github.com/2AUK/pyRISM/blob/master/examples/workflow.ipynb).
+
 # Using pyRISM
 
 ## As a Command Line Interface (CLI)
