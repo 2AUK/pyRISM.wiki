@@ -4,18 +4,13 @@ The wiki will show you how to install, use and set up a minimal workflow for RIS
 
 # Installing pyRISM
 
-pyRISM can be installed locally using pip, Python's default package installer.
+This will require the [OpenBLAS](https://github.com/OpenMathLib/OpenBLAS/wiki/Precompiled-installation-packages) library and the [Rust](https://www.rust-lang.org/tools/install) compiler.
 
 Clone the repository:
 `git clone https://github.com/2AUK/pyRISM.git`
 
-Then `cd` into the cloned directory and build the code:
-`pip install -r requirements.txt .`
-
-Or if you want to install it in development mode:
-`pip install -r requirements.txt -e .`
-
-The `-e` flag means that it will be installed as an editable install---you won't need to reinstall pyRISM if you make any changes to the code.
+Then install using the provided makefile:
+`make install`
 
 # Structure of an Input File
 
@@ -162,14 +157,21 @@ More examples can be seen [here.](https://github.com/2AUK/pyRISM/tree/master/pyr
 
 ## As a Command Line Interface (CLI)
 
-pyRISM can be used as a CLI tool with the command `pyrism`:
-`pyRISM [INPUT.toml] -w [all|duv]`
+pyRISM can be used as a CLI tool with the command `rism`:
 
-pyRISM will silently run a calculation. Passing `all` to the `-w` flag will output all results from pyRISM (the solvent-solvent and solute-solute correlation functions and the solvation free energy density).
-`-w duv` only outputs the solvation free energy density.
+`rism [OPTIONS] <inputfile.toml>`
 
-If you want pyRISM to output some system and iteration information, the verbosity flag can be be passed as such:
-`pyRISM [INPUT.toml] -v -w [all|duv]`
+The list of options:
+```
+[-h|--help]      Show help message
+[-c|--compress]  Compress the solvent-solvent problem for future use
+[-q|--quiet]     Suppress all output from solver (DEFAULT)
+[-v|--verbose]   Print basic information from solver
+[-l|--loud]      Print all information from solver
+```
+
+The default behaviour of pyRISM is to write all outputs to a `.csv` file. This is not a stable feature and is bound to change.
+Varying levels of information can be emitted from the solver with the appropriate verbosity flag.
 
 The outputs of pyRISM are given in the table:
 
@@ -184,52 +186,10 @@ The outputs of pyRISM are given in the table:
 | `.huv` | Solute-Solvent Total Correlation Function |
 | `.guv` | Solute-Solvent Radial Distribution Function |
 | `.duv` | Solvation Free Energy Density |
+| `.td`  | Thermodynamical Data |
 
 Fundamentally, these files are all `.csv` files, with different extensions to indicate what data they represent.
 
 ## As a Library
 
-Currently, the API for pyRISM is very minimal (this will change in the future). A simple calculation can be run from a python script as such:
-```python
-from pyrism import RismController
-
-mol = RismController("input.toml")
-mol.initialise_controller()
-mol.do_rism() # or mol.do_rism(verbose=True) if you want system and iteration information
-mol.write_output() # or mol.write_output(duv_only=True) if you only want to output the solvation free energy density
-```
-
-Once the RISM problem as been solved, the converged solutions can be accessed with the `data_vv` and `data_uv` (if a solute-solvent problem was defined) fields:
-```python
-mol.vv.c # the direct correlation function for the solvent-solvent problem
-mol.uv.t # the indirect correlation function for the solute-solvent problem (if available)
-```
-The following fields are available to the `vv` and `uv` classes, where the size for each array is given in terms of (npts, ns1, ns2) - the number of points, the first number of sites and the second number of sites. ns1 corresponds to the number of solvent sites for `vv` and to the number of solute sites for `uv`. ns2 corresponds to the number of solvent sites in both cases.
-
-| Field | Meaning |
-| --- | --- |
-| vv.c | Direct Correlation Function (npts, ns1, ns2) |
-| vv.t | Indirect Correlation Function (npts, ns1, ns2) |
-| vv.h | Total Correlation Function (npts, ns1, ns2) |
-| vv.g | Radial Distribution Function (npts, ns1, ns2) |
-| vv.w | Intramolecular Correlation Function (npts, ns1, ns2) |
-| vv.p | Densities Matrix (not available for `data_uv` due to infinite dilution approximation) (ns1, ns2) |
-| vv.u | Total Potential Energy (npts, ns1, ns2) |
-| vv.u_sr | Short-range Potential Energy (npts, ns1, ns2) |
-| vv.ur_lr | Long-range Potential Energy in Real Space (npts, ns1, ns2) |
-| vv.uk_lr | Long-range Potential Energy in Fourier Space (npts, ns1, ns2) |
-| vv.B | Thermodynamic Beta (scalar) |
-| vv.grid.npts | Number of Point on Grid (scalar) |
-| vv.grid.radius | Radius over which RISM problem is solved (in Angstroms) (scalar) |
-| vv.grid.ri | Real Space Grid (npts) |
-| vv.grid.ki | Fourier Space Grid (npts) |
-| vv.grid.d_r | Real Space Grid Spacing (scalar) |
-| vv.grid.d_k | Fourier Space Grid Spacing (scalar) |
-
-Similarly, the Solvation Free Energies (SFEs) and Solvation Free Energy Densities (SFEDs) are stored in dicts:
-```python
-mol.SFE['KH'] # SFE for Kovalenko-Hirata
-mol.SFED['GF'] # SFED for Gaussian-Fluctuations
-```
-
-The currently available keys for the dicts are `'KH', 'HNC', 'GF'`.
+Currently, the Rust and Python APIs for pyRISM are incredibly minimal. DOCUMENTATION COMING SOON.
