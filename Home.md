@@ -151,7 +151,7 @@ ns = 2
       [2.0, 0.0, 0.0]
 ]
 ```
-More examples can be seen [here.](https://github.com/2AUK/pyRISM/tree/master/pyrism/data)
+More examples can be seen [here](https://github.com/2AUK/pyRISM/tree/master/pyrism/data) and [here](https://github.com/2AUK/pyRISM/tree/master/examples/misc_inputs).
 
 # Using pyRISM
 
