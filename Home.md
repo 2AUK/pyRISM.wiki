@@ -189,8 +189,9 @@ The outputs of pyRISM are given in the table:
 | `.guv` | Solute-Solvent Radial Distribution Function |
 | `.duv` | Solvation Free Energy Density |
 | `.td`  | Thermodynamical Data |
+| `.diag`| Solver and Timing diagnostics file |
 
-Fundamentally, these files are all `.csv` files, with different extensions to indicate what data they represent.
+Fundamentally, these files are all `.csv` files (apart from the last two), with different extensions to indicate what data they represent.
 
 ## As a Library
 
